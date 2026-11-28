@@ -10,7 +10,7 @@ class TranslateError(Exception):
     """Ошибка трансляции: синтаксис, константы или повторное имя."""
 
 
-class _ConstEvaluator:
+class ConstEvaluator:
     """Вычисляет значения узлов дерева разбора с подстановкой констант."""
 
     def __init__(self):
@@ -74,7 +74,7 @@ def _parse(text):
 
 def _eval_statements(tree):
     """Вычисляет объявления констант и присваивания по порядку."""
-    evaluator = _ConstEvaluator()
+    evaluator = ConstEvaluator()
     entries = []
     seen = set()
     for statement in tree.children:
